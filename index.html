@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸮的重生 · 固废再生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-2: #3d3d38;
+    --ink-3: #6b6b62;
+    --ink-4: #9b9b8f;
+    --paper: #f5f0e8;
+    --paper-2: #ede8dc;
+    --paper-3: #e2dcd0;
+    --accent: #2d5a2d;
+    --accent-2: #4a7c4a;
+    --accent-light: #d4e6d4;
+    --warm: #8b4f1a;
+    --border: rgba(26,26,24,0.12);
+    --border-2: rgba(26,26,24,0.06);
+    --serif: 'Noto Serif SC', serif;
+    --sans: 'Noto Sans SC', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--border-2) 39px, var(--border-2) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--border-2) 39px, var(--border-2) 40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Header */
+  header {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h1 span { color: var(--accent); }
+
+  .header-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .header-photo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: block;
+    background: var(--paper-2);
+  }
+
+  .lang-group {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .lang-btn {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn + .lang-btn { border-left: 1px solid var(--border); }
+  .lang-btn:hover { color: var(--ink); background: var(--paper-3); }
+  .lang-btn.active { background: var(--ink); color: var(--paper); font-weight: 500; }
+
+  .speak-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .speak-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .speak-btn svg { width: 14px; height: 14px; }
+
+  /* Nav */
+  .module-nav {
+    display: flex;
+    margin: 32px 0 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .module-nav::-webkit-scrollbar { display: none; }
+
+  .mod-tab {
+    background: none;
+    border: none;
+    padding: 12px 22px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mod-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .mod-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .mod-tab:hover { color: var(--ink); }
+  .mod-tab.active { color: var(--ink); font-weight: 500; }
+  .mod-tab.active::after { transform: scaleX(1); }
+
+  /* Panel */
+  .panel {
+    padding: 36px 0 0;
+    animation: fadeUp 0.28s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .panel-grid.full { grid-template-columns: 1fr; }
+
+  .panel-cell {
+    background: var(--paper);
+    padding: 28px 32px;
+  }
+  .panel-cell.accent-bg { background: var(--accent); }
+  .panel-cell.warm-bg   { background: var(--warm); }
+
+  .cell-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 16px;
+  }
+  .accent-bg .cell-label,
+  .warm-bg .cell-label { color: rgba(245,240,232,0.55); }
+
+  .cell-heading {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+  .accent-bg .cell-heading,
+  .warm-bg .cell-heading { color: var(--paper); }
+
+  .cell-body {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-2);
+    font-weight: 300;
+  }
+  .accent-bg .cell-body,
+  .warm-bg .cell-body { color: rgba(245,240,232,0.82); }
+
+  /* Carbon stats */
+  .stats-area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .stat-item {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .stat-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 8px;
+  }
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-unit {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-left: 3px;
+  }
+
+  .slider-section { margin-top: 24px; }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .slider-row label { font-size: 13px; color: var(--ink-2); }
+  .val-display {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .insight-band {
+    margin-top: 16px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--accent);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* Certificate */
+  .cert-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .cert-header {
+    background: var(--ink);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cert-header-title {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--paper);
+  }
+  .cert-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .cert-body {
+    background: var(--paper);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+  }
+  .cert-id-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 8px;
+  }
+  .cert-id {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .cert-stats { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; }
+  .cert-stat-row { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; }
+  .cert-stat-row strong { color: var(--ink); font-weight: 500; }
+  .cert-meta {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    background: var(--paper-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .copy-btn:hover { background: var(--paper-3); }
+  .copy-btn.copied { background: var(--accent-light); color: var(--accent); border-color: var(--accent-2); }
+  .copy-btn svg { width: 13px; height: 13px; }
+
+  /* Footer */
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+  .loop-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .loop-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  @media (max-width: 680px) {
+    header { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+    .header-center { grid-column: 1 / -1; order: -1; }
+    .header-photo { width: 80px; height: 80px; }
+    .panel-grid { grid-template-columns: 1fr; }
+    .stats-area { grid-template-columns: 1fr 1fr; }
+    .cert-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) {
+    header { grid-template-columns: 1fr; }
+    .header-right { justify-content: flex-start; }
+    .stats-area { grid-template-columns: 1fr; }
+    .page { padding: 0 16px 60px; }
+    .panel-cell { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="header-left">
+      <div class="lang-group">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="dialect">方言</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="speak-btn" id="speakBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span id="speakLabel">朗读</span>
+      </button>
+    </div>
+    <div class="header-center">
+      <div class="eyebrow" id="eyebrow">固废再生 · 循环经济</div>
+      <h1 id="h1">鸮的<span>重生</span></h1>
+    </div>
+    <div class="header-right">
+      <img src="photo.png" alt="鸮卣文物" class="header-photo">
+    </div>
+  </header>
+
+  <nav class="module-nav" id="moduleNav">
+    <button class="mod-tab active" data-module="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span id="tab-history">鸮卣形象</span>
+    </button>
+    <button class="mod-tab" data-module="material">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/><polyline points="7 12 12 17 17 12"/><line x1="12" y1="7" x2="12" y2="17"/></svg>
+      <span id="tab-material">固废材料</span>
+    </button>
+    <button class="mod-tab" data-module="carbon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span id="tab-carbon">节能减排</span>
+    </button>
+    <button class="mod-tab" data-module="certificate">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <span id="tab-cert">低碳证书</span>
+    </button>
+  </nav>
+
+  <div id="contentPanel" class="panel"></div>
+
+  <footer>
+    <div class="footer-text" id="footerText">煤矸石 · 粉煤灰 · 硅灰 · 固废再生</div>
+    <div class="loop-badge">
+      <div class="loop-dot"></div>
+      <span id="footerBadge">可闭环再生</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const L = {
+  zh: {
+    eyebrow: '固废再生 · 循环经济',
+    h1: '鸮的<span>重生</span>',
+    speakLabel: '朗读',
+    tabs: { history:'鸮卣形象', material:'固废材料', carbon:'节能减排', certificate:'低碳证书' },
+    footerText: '煤矸石 · 粉煤灰 · 硅灰 · 固废再生',
+    footerBadge: '可闭环再生',
+    history: {
+      left:  { label:'文物档案', heading:'鸮卣 · 商代青铜酒器', body:'鸮卣（xiāo yǒu），商代青铜酒器，形似两只背靠背的猫头鹰，出土于山西，现藏山西博物院。造型古朴威严，鸮象征智慧与勇猛，是商人崇鸟文化的珍贵遗存。' },
+      right: { label:'当代转化', heading:'文明遗产 × 低碳材料', body:'我们以固废再生材料精准复刻鸮卣形象，让这件 3000 年前的战神酒器重生于当代语境。废墟萌发新生，文化与环保在此交汇。', type:'warm' }
+    },
+    material: {
+      left:  { label:'核心技术', heading:'煤矸石 + 粉煤灰', body:'将煤矸石经活化、复合改性，与粉煤灰、硅灰等固废混合，通过模具精准复刻成型。每使用 1 kg 本产品，可消纳固废 0.6 kg，大幅减少矿山废弃物堆存。' },
+      right: { label:'环保意义', heading:'废墟中的绿色文明', body:'传统工业固废长期堆存占地、污染水土。本技术将其转化为高附加值文创产品，实现"以废制物"的工业生态闭环，推动绿色经济转型。', type:'accent' }
+    },
+    carbon: {
+      label:'碳账本', heading:'精准减排数据',
+      body:'以下数据基于实验室测算。调节产品重量，直观感受您的减碳贡献。',
+      sliderLabel:'产品重量', unitLabel:'克',
+      chips:['减少碳排放','消纳固废','节约电力','节省石油'],
+      units:['g CO₂','g','kWh','L'],
+      insightFn: c => `相当于幼苗吸碳 ${c.tree} 天 · 若量产 1 万件，可减排 ${c.mass} 吨 CO₂`
+    },
+    certificate: {
+      headerTitle:'低碳守护者证书', badge:'Verified',
+      idLabel:'证书编号',
+      statsCO2:'本次互动等效减碳', statsGangue:'消纳固废',
+      meta:'材料：煤矸石 · 粉煤灰 · 硅灰 | 可闭环再生',
+      copyLabel:'复制编号', copiedLabel:'已复制',
+      body:'感谢您探索固废再生与鸮卣文化。您的每次互动都在支持循环经济的发展。'
+    }
+  },
+
+  dialect: {
+    eyebrow: '矸石再生 · 圪转经济',
+    h1: '鸮鸮<span>来咧</span>',
+    speakLabel: '朗读',
+    tabs: { history:'老物件·鸮卣', material:'圪料·煤矸石', carbon:'省炭账本', certificate:'低碳本本' },
+    footerText: '煤矸石 · 粉煤灰 · 硅灰 · 矸石再生',
+    footerBadge: '圪转再生',
+    history: {
+      left:  { label:'文物档案', heading:'鸮卣 · 三千年前小酒壶', body:'鸮卣（xiāo yǒu），殷商青铜玩艺儿，像两个猫头鹰背靠背。山西挖出来的，现藏省博。做工精道，鸮代表智慧勇猛，是老祖宗崇鸟文化留下的宝贝。' },
+      right: { label:'当代变身', heading:'老文物 × 新材料', body:'咱把它和低碳材料结合，废料堆里飞出了文化鸟。三千年的酒壶，如今用矸石再生，文化遗产和环保在一块了。', type:'warm' }
+    },
+    material: {
+      left:  { label:'咱家技术', heading:'矸石 + 粉煤灰变宝咧', body:'把煤矸石活化改性，再搅上粉煤灰、硅灰，倒进模子一复刻，就成了这小鸮鸮。使上一公斤，就能消化六两固废，顶事哩！' },
+      right: { label:'环保意思', heading:'废料里飞出文明鸟', body:'以前矸石堆满了山沟，现在变成文创品，还能循环再利用，真真正正废物利用、绿色经济。', type:'accent' }
+    },
+    carbon: {
+      label:'碳账本', heading:'实在数据',
+      body:'底下拨杆随便拉，看你能帮地球多少忙。',
+      sliderLabel:'产品重量', unitLabel:'克',
+      chips:['减少排碳','消纳废渣','省电','省油'],
+      units:['g CO₂','g','kWh','L'],
+      insightFn: c => `相当于幼苗吸碳 ${c.tree} 天 · 量产万件可减碳 ${c.mass} 吨`
+    },
+    certificate: {
+      headerTitle:'低碳守护人证书', badge:'已验证',
+      idLabel:'证书编号',
+      statsCO2:'帮地球减了碳', statsGangue:'咽下废渣',
+      meta:'材料：煤矸石 · 粉煤灰 · 硅灰 | 可闭环再生',
+      copyLabel:'复制编号', copiedLabel:'已复制',
+      body:'好咧！您已经跟鸮鸮一起支持固废循环，特颁此证，感谢！'
+    }
+  },
+
+  en: {
+    eyebrow: 'Solid Waste Regeneration · Circular Economy',
+    h1: 'Xiao <span>Reborn</span>',
+    speakLabel: 'Read aloud',
+    tabs: { history:'Owl Vessel', material:'Materials', carbon:'Carbon Data', certificate:'Certificate' },
+    footerText: 'Coal Gangue · Fly Ash · Silica Fume · Waste Regeneration',
+    footerBadge: 'Fully Recyclable',
+    history: {
+      left:  { label:'Artifact Record', heading:'Xiao You · Shang Dynasty bronze', body:'Xiao You is a Shang Dynasty bronze wine vessel shaped like two back-to-back owls, unearthed in Shanxi and now housed in the Shanxi Museum. The owl symbolizes wisdom and strength — a precious relic of ancient owl-worship culture.' },
+      right: { label:'Contemporary Translation', heading:'Heritage × low-carbon material', body:'We precisely replicate the Xiao You vessel using regenerated solid waste, breathing new life into a 3000-year-old artifact within a contemporary ecological context. Culture and sustainability converge.', type:'warm' }
+    },
+    material: {
+      left:  { label:'Core Technology', heading:'Coal gangue + fly ash', body:'We activate and modify coal gangue, mix it with fly ash and silica fume, then mold it into products. Each kilogram of product consumes 0.6 kg of solid waste, significantly reducing mining byproduct stockpiles.' },
+      right: { label:'Environmental Value', heading:'Green civilization from ruins', body:'Industrial solid waste has long occupied land and polluted soil and water. Our technology transforms it into high-value cultural products, creating a closed-loop industrial ecology that drives the green economy.', type:'accent' }
+    },
+    carbon: {
+      label:'Carbon Ledger', heading:'Precise emission reduction data',
+      body:'Data based on laboratory measurements. Adjust the weight slider to see your personal carbon contribution.',
+      sliderLabel:'Product weight', unitLabel:'g',
+      chips:['CO₂ reduced','Waste consumed','Electricity saved','Oil saved'],
+      units:['g CO₂','g','kWh','L'],
+      insightFn: c => `Equivalent to a seedling absorbing carbon for ${c.tree} days · Mass-producing 10k units saves ${c.mass} t CO₂`
+    },
+    certificate: {
+      headerTitle:'Low-Carbon Guardian Certificate', badge:'Verified',
+      idLabel:'Certificate ID',
+      statsCO2:'CO₂ equivalent saved', statsGangue:'Solid waste consumed',
+      meta:'Materials: Coal Gangue · Fly Ash · Silica Fume | Closed-loop recyclable',
+      copyLabel:'Copy ID', copiedLabel:'Copied',
+      body:'Thank you for exploring solid waste regeneration and cultural heritage. Your interaction supports the circular economy.'
+    }
+  }
+};
+
+let lang = 'zh', mod = 'history', weight = 150;
+const CO2R = 1.0, GR = 0.6, OILR = 0.0005, ELECR = 0.0008;
+
+function calc(w) {
+  return {
+    co2:    (w * CO2R).toFixed(1),
+    gangue: (w * GR).toFixed(1),
+    oil:    (w * OILR).toFixed(3),
+    elec:   (w * ELECR).toFixed(3),
+    tree:   ((w * CO2R) / 20).toFixed(1),
+    mass:   ((w * CO2R * 10000) / 1e6).toFixed(2)
+  };
+}
+
+function renderLangUI() {
+  const d = L[lang];
+  document.getElementById('eyebrow').textContent = d.eyebrow;
+  document.getElementById('h1').innerHTML = d.h1;
+  document.getElementById('speakLabel').textContent = d.speakLabel;
+  document.getElementById('footerText').textContent = d.footerText;
+  document.getElementById('footerBadge').textContent = d.footerBadge;
+  document.getElementById('tab-history').textContent = d.tabs.history;
+  document.getElementById('tab-material').textContent = d.tabs.material;
+  document.getElementById('tab-carbon').textContent = d.tabs.carbon;
+  document.getElementById('tab-cert').textContent = d.tabs.certificate;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+}
+
+function cellHTML(data) {
+  const cls = data.type === 'accent' ? ' accent-bg' : data.type === 'warm' ? ' warm-bg' : '';
+  return `<div class="panel-cell${cls}">
+    <div class="cell-label">${data.label}</div>
+    <div class="cell-heading">${data.heading}</div>
+    <div class="cell-body">${data.body}</div>
+  </div>`;
+}
+
+function renderPanel() {
+  const d = L[lang];
+  const panel = document.getElementById('contentPanel');
+
+  if (mod === 'carbon') {
+    const c = calc(weight);
+    const m = d.carbon;
+    panel.innerHTML = `<div class="panel-grid full"><div class="panel-cell">
+      <div class="cell-label">${m.label}</div>
+      <div class="cell-heading">${m.heading}</div>
+      <div class="cell-body">${m.body}</div>
+      <div class="slider-section">
+        <div class="slider-row">
+          <label>${m.sliderLabel}</label>
+          <span class="val-display" id="wDisplay">${weight} ${m.unitLabel}</span>
+        </div>
+        <input type="range" id="wSlider" min="10" max="500" step="5" value="${weight}">
+      </div>
+      <div class="stats-area">
+        <div class="stat-item"><div class="stat-name">${m.chips[0]}</div><div class="stat-value">${c.co2}<span class="stat-unit">${m.units[0]}</span></div></div>
+        <div class="stat-item"><div class="stat-name">${m.chips[1]}</div><div class="stat-value">${c.gangue}<span class="stat-unit">${m.units[1]}</span></div></div>
+        <div class="stat-item"><div class="stat-name">${m.chips[2]}</div><div class="stat-value">${c.elec}<span class="stat-unit">${m.units[2]}</span></div></div>
+        <div class="stat-item"><div class="stat-name">${m.chips[3]}</div><div class="stat-value">${c.oil}<span class="stat-unit">${m.units[3]}</span></div></div>
+      </div>
+      <div class="insight-band">${m.insightFn(c)}</div>
+    </div></div>`;
+    document.getElementById('wSlider').addEventListener('input', e => {
+      weight = parseInt(e.target.value);
+      document.getElementById('wDisplay').textContent = weight + ' ' + m.unitLabel;
+      const nc = calc(weight);
+      panel.querySelectorAll('.stat-value').forEach((el, i) => {
+        const vals = [nc.co2, nc.gangue, nc.elec, nc.oil];
+        el.innerHTML = vals[i] + `<span class="stat-unit">${m.units[i]}</span>`;
+      });
+      panel.querySelector('.insight-band').textContent = m.insightFn(nc);
+    });
+
+  } else if (mod === 'certificate') {
+    const c = calc(weight);
+    const m = d.certificate;
+    const certId = 'GREEN-XIAO-' + String(Date.now() % 1000000).padStart(6,'0') + '-' + String(Math.floor(Math.random()*10000)).padStart(4,'0');
+    panel.innerHTML = `<div class="panel-grid full"><div class="panel-cell">
+      <div class="cell-label">${m.badge}</div>
+      <div class="cell-body" style="margin-bottom:20px">${m.body}</div>
+      <div class="cert-wrap">
+        <div class="cert-header">
+          <div class="cert-header-title">${m.headerTitle}</div>
+          <div class="cert-badge">${m.badge}</div>
+        </div>
+        <div class="cert-body">
+          <div>
+            <div class="cert-id-label">${m.idLabel}</div>
+            <div class="cert-id">${certId}</div>
+            <div class="cert-stats">
+              <div class="cert-stat-row">${m.statsCO2} <strong>${c.co2} g CO₂</strong></div>
+              <div class="cert-stat-row">${m.statsGangue} <strong>${c.gangue} g</strong></div>
+            </div>
+            <div class="cert-meta">${m.meta}</div>
+          </div>
+          <div>
+            <button class="copy-btn" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ${m.copyLabel}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div></div>`;
+    document.getElementById('copyBtn').onclick = function() {
+      navigator.clipboard.writeText(certId).catch(() => {});
+      this.classList.add('copied');
+      this.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>${m.copiedLabel}`;
+    };
+
+  } else {
+    const m = d[mod];
+    panel.innerHTML = `<div class="panel-grid">${cellHTML(m.left)}${cellHTML(m.right)}</div>`;
+  }
+}
+
+function getSpeakText() {
+  const d = L[lang]; const m = d[mod];
+  if (mod === 'carbon') {
+    const c = calc(weight);
+    return m.heading + '。' + m.body + ` 当前重量 ${weight} ${m.unitLabel}，减碳 ${c.co2} ${m.units[0]}，消纳固废 ${c.gangue} ${m.units[1]}。`;
+  }
+  if (mod === 'certificate') {
+    const c = calc(weight);
+    return m.headerTitle + '。' + m.body + ` ${m.statsCO2} ${c.co2}，${m.statsGangue} ${c.gangue}。`;
+  }
+  return m.left.heading + '。' + m.left.body + '。' + m.right.heading + '。' + m.right.body;
+}
+
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang; renderLangUI(); renderPanel();
+}));
+
+document.querySelectorAll('.mod-tab').forEach(b => b.addEventListener('click', () => {
+  mod = b.dataset.module;
+  document.querySelectorAll('.mod-tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  renderPanel();
+}));
+
+document.getElementById('speakBtn').addEventListener('click', () => {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(getSpeakText());
+  u.lang = lang === 'en' ? 'en-US' : 'zh-CN';
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+});
+
+renderLangUI();
+renderPanel();
+</script>
+</body>
+</html>
